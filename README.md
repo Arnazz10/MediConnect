@@ -21,6 +21,21 @@ It is built with Java 17 and Spring Boot using production-style backend patterns
 
 The service follows a clean layered architecture:
 
+```mermaid
+flowchart TD
+    C[Client Apps<br/>Postman / Frontend] --> A[REST Controllers]
+    A --> S[Service Layer<br/>Business Logic]
+    S --> R[Repository Layer<br/>Spring Data JPA]
+    R --> D[(MySQL Database)]
+
+    A --> SEC[Spring Security Filter Chain]
+    SEC --> JWT[JWT Validation]
+    JWT --> A
+
+    S --> CC[Concurrency Control<br/>@Transactional + @Version + Unique Constraint]
+    S --> SPEC[Dynamic Filters<br/>JPA Specifications + Pagination]
+```
+
 1. **Controller Layer** (`controller`)
    - Exposes REST endpoints.
    - Handles request/response contracts.
